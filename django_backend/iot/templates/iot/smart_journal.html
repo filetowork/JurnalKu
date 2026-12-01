@@ -1,0 +1,958 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Journal Activity | Jurnalku</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #263445;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .back {
+            display: inline-block;
+            text-decoration: none;
+            color: #2563eb;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+            color: #173b70;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .info {
+            background: #eaf3ff;
+            border: 1px solid #cfe2ff;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            color: #28558b;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.04);
+        }
+
+        .section h2 {
+            font-size: 19px;
+            margin-bottom: 8px;
+            color: #233b5d;
+        }
+
+        .section-desc {
+            color: #8290a3;
+            font-size: 13px;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading .section-desc {
+            margin-bottom: 0;
+        }
+
+        .device-box {
+            border: 1px solid #dce6f2;
+            border-radius: 12px;
+            padding: 22px;
+            background: #fff;
+            margin-bottom: 25px;
+        }
+
+        .device-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .device-header h2 {
+            font-size: 19px;
+            color: #233b5d;
+        }
+
+        .device-id {
+            background: #eaf2ff;
+            color: #2563eb;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .device-stat {
+            padding: 18px;
+            border: 1px solid #e5ebf3;
+            border-radius: 10px;
+            background: #f9fbfe;
+        }
+
+        .device-stat small {
+            display: block;
+            color: #8491a3;
+            margin-bottom: 9px;
+            font-size: 12px;
+        }
+
+        .device-stat strong {
+            font-size: 16px;
+            color: #233b5d;
+        }
+
+        .device-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #94a3b8;
+        }
+
+        .status-online {
+            color: #16834c;
+        }
+
+        .status-online .status-dot {
+            background: #16a34a;
+        }
+
+        .status-offline {
+            color: #718096;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #46566d;
+            margin-bottom: 8px;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce4ee;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group select:focus {
+            border-color: #2563eb;
+        }
+
+        button {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .btn-start {
+            background: #16a34a;
+            color: white;
+        }
+
+        .btn-stop {
+            background: #dc2626;
+            color: white;
+        }
+
+        .btn-activity {
+            background: #2563eb;
+            color: white;
+            width: 100%;
+        }
+
+        .btn-clear {
+            background: #fee2e2;
+            color: #b91c1c;
+            white-space: nowrap;
+        }
+
+        .btn-start:hover {
+            background: #15803d;
+        }
+
+        .btn-stop:hover {
+            background: #b91c1c;
+        }
+
+        .btn-activity:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-clear:hover {
+            background: #fecaca;
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .activity-card {
+            border: 1px solid #e4eaf2;
+            padding: 20px;
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        .activity-card h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #233b5d;
+        }
+
+        .activity-card p {
+            font-size: 13px;
+            color: #8491a3;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .success {
+            padding: 13px 16px;
+            background: #e8f8ee;
+            color: #187343;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .error {
+            padding: 13px 16px;
+            background: #fff0f0;
+            color: #b42318;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .warning {
+            padding: 13px 16px;
+            background: #fff8e7;
+            color: #946200;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f7f9fc;
+            color: #61718a;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #eaf2ff;
+            color: #2563eb;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .source-badge {
+            background: #e8f8ee;
+            color: #16834c;
+        }
+
+        .finished-badge {
+            background: #e8f8ee;
+            color: #16834c;
+        }
+
+        .active-badge {
+            background: #fff3d6;
+            color: #946200;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #8995a5;
+        }
+
+        .session-active {
+            background: #e8f8ee;
+            color: #187343;
+            border: 1px solid #b7ebc9;
+            padding: 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .session-inactive {
+            background: #f7f9fc;
+            color: #718096;
+            border: 1px solid #e5ebf3;
+            padding: 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        @media(max-width: 750px) {
+            body {
+                padding: 18px;
+            }
+
+            .device-grid,
+            .activity-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- KEMBALI -->
+    <a href="{% url 'dashboard_guru' %}" class="back">
+        ← Kembali ke Dashboard
+    </a>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Smart Journal Activity</h1>
+
+        <p>
+            Selamat datang, {{ nama_guru }}.
+            Catat aktivitas pembelajaran kelasmu.
+        </p>
+    </div>
+
+    <!-- INFORMASI -->
+    <div class="info">
+        <strong>Informasi Fitur Virtual IoT</strong><br>
+
+        Smart Journal Activity merupakan simulasi perangkat
+        IoT virtual untuk mencatat aktivitas pembelajaran.
+
+        Setiap aktivitas yang dicatat akan dikirim ke sistem
+        Django dan disimpan ke database Jurnalku.
+    </div>
+
+    <!-- NOTIFIKASI -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="
+                {% if message.tags == 'error' %}
+                    error
+                {% elif message.tags == 'warning' %}
+                    warning
+                {% else %}
+                    success
+                {% endif %}
+            ">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- MONITORING PERANGKAT -->
+    <div class="device-box">
+
+        <div class="device-header">
+            <h2>Monitoring Perangkat IoT</h2>
+
+            <span class="device-id">
+                DEVICE: VIRTUAL-001
+            </span>
+        </div>
+
+        <div class="device-grid">
+
+            <!-- STATUS PERANGKAT -->
+            <div class="device-stat">
+                <small>Status Perangkat</small>
+
+                {% if sesi_aktif %}
+                    <div class="device-status status-online">
+                        <span class="status-dot"></span>
+                        Online
+                    </div>
+                {% else %}
+                    <div class="device-status status-offline">
+                        <span class="status-dot"></span>
+                        Offline
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- STATUS PEMBELAJARAN -->
+            <div class="device-stat">
+                <small>Status Pembelajaran</small>
+
+                <strong>
+                    {% if sesi_aktif %}
+                        Berlangsung
+                    {% elif sesi_tampilan and sesi_tampilan.status == 'selesai' %}
+                        Selesai
+                    {% else %}
+                        Belum Dimulai
+                    {% endif %}
+                </strong>
+            </div>
+
+            <!-- TOTAL AKTIVITAS -->
+            <div class="device-stat">
+                <small>Total Aktivitas Sesi</small>
+
+                <strong>
+                    {{ aktivitas_sesi|length }}
+                </strong>
+            </div>
+
+        </div>
+
+        <!-- JIKA ADA SESI AKTIF -->
+        {% if sesi_aktif %}
+
+            <div class="session-active">
+    <strong>Perangkat virtual aktif.</strong><br>
+
+    Pembelajaran sedang berlangsung.<br>
+
+    Sesi: {{ sesi_aktif.id }}<br>
+
+    Kelas: {{ nama_kelas_aktif }}<br>
+
+    Mata Pelajaran: {{ nama_mapel_aktif }}<br>
+
+    Waktu Mulai:
+    {{ sesi_aktif.mulai_pada|date:"d-m-Y H:i:s" }}
+</div>
+
+            <!-- TOMBOL SELESAIKAN -->
+            <form method="POST">
+                {% csrf_token %}
+
+                <input
+                    type="hidden"
+                    name="aksi"
+                    value="selesai"
+                >
+
+                <input
+                    type="hidden"
+                    name="sesi_id"
+                    value="{{ sesi_aktif.id }}"
+                >
+
+                <button type="submit" class="btn-stop">
+                    ■ Selesaikan Pembelajaran
+                </button>
+            </form>
+
+        {% else %}
+
+            <!-- JIKA TIDAK ADA SESI AKTIF -->
+            <div class="session-inactive">
+
+                {% if sesi_tampilan and sesi_tampilan.status == 'selesai' %}
+                    Pembelajaran sebelumnya telah selesai.
+                    Kamu dapat memulai sesi pembelajaran baru.
+                {% else %}
+                    Perangkat virtual belum aktif.
+                    Pilih kelas dan mata pelajaran untuk memulai
+                    pembelajaran.
+                {% endif %}
+
+            </div>
+
+            <!-- FORM MULAI PEMBELAJARAN -->
+            <form method="POST">
+                {% csrf_token %}
+
+                <input
+                    type="hidden"
+                    name="aksi"
+                    value="mulai"
+                >
+
+                <div class="form-group">
+                    <label for="kelas_id">
+                        Pilih Kelas
+                    </label>
+
+                    <select
+                        name="kelas_id"
+                        id="kelas_id"
+                        required
+                    >
+                        <option value="">
+                            -- Pilih Kelas --
+                        </option>
+
+                        {% for item in kelas %}
+                            <option value="{{ item.id }}">
+                                {{ item.nama_kelas }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mapel_id">
+                        Pilih Mata Pelajaran
+                    </label>
+
+                    <select
+                        name="mapel_id"
+                        id="mapel_id"
+                        required
+                    >
+                        <option value="">
+                            -- Pilih Mata Pelajaran --
+                        </option>
+
+                        {% for item in mapel %}
+                            <option value="{{ item.id }}">
+                                {{ item.nama_mapel }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-start">
+                    ▶ Mulai Pembelajaran
+                </button>
+            </form>
+
+        {% endif %}
+
+    </div>
+
+    <!-- KONTROL AKTIVITAS -->
+    <div class="section">
+
+        <h2>Kontrol Aktivitas Pembelajaran</h2>
+
+        <p class="section-desc">
+            Pilih aktivitas sesuai kegiatan yang sedang dilakukan.
+            Setiap tombol akan mengirim data ke database.
+        </p>
+
+        {% if sesi_aktif %}
+
+            <div class="activity-grid">
+
+                <!-- MATERI -->
+                <div class="activity-card">
+                    <h3>Penyampaian Materi</h3>
+
+                    <p>
+                        Mencatat aktivitas ketika guru menyampaikan
+                        materi pembelajaran.
+                    </p>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <input
+                            type="hidden"
+                            name="aksi"
+                            value="catat"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="sesi_id"
+                            value="{{ sesi_aktif.id }}"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="aktivitas"
+                            value="materi"
+                        >
+
+                        <button type="submit" class="btn-activity">
+                            Catat Materi
+                        </button>
+                    </form>
+                </div>
+
+                <!-- DISKUSI -->
+                <div class="activity-card">
+                    <h3>Diskusi Kelas</h3>
+
+                    <p>
+                        Mencatat aktivitas diskusi dan interaksi
+                        pembelajaran di kelas.
+                    </p>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <input
+                            type="hidden"
+                            name="aksi"
+                            value="catat"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="sesi_id"
+                            value="{{ sesi_aktif.id }}"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="aktivitas"
+                            value="diskusi"
+                        >
+
+                        <button type="submit" class="btn-activity">
+                            Catat Diskusi
+                        </button>
+                    </form>
+                </div>
+
+                <!-- PRAKTIK -->
+                <div class="activity-card">
+                    <h3>Praktik / Tugas</h3>
+
+                    <p>
+                        Mencatat aktivitas praktik atau pengerjaan
+                        tugas oleh siswa.
+                    </p>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <input
+                            type="hidden"
+                            name="aksi"
+                            value="catat"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="sesi_id"
+                            value="{{ sesi_aktif.id }}"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="aktivitas"
+                            value="praktik"
+                        >
+
+                        <button type="submit" class="btn-activity">
+                            Catat Praktik
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="session-inactive">
+                Aktivitas belum dapat dicatat.
+                Mulai pembelajaran terlebih dahulu.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- AKTIVITAS SESI DARI IOT_SMART_JOURNAL_ACTIVITY -->
+    {% if sesi_tampilan %}
+
+        <div class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Aktivitas Sesi</h2>
+
+                    <p class="section-desc">
+                        Daftar aktivitas yang dikirim oleh Smart Journal
+                        Activity dan tersimpan di database IoT.
+                    </p>
+                </div>
+
+                <!-- HAPUS TAMPILAN AKTIVITAS -->
+                <form
+                    method="POST"
+                    onsubmit="return confirm('Bersihkan tampilan aktivitas? Data di database tidak akan dihapus.');"
+                >
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="aksi"
+                        value="bersihkan_aktivitas"
+                    >
+
+                    <button type="submit" class="btn-clear">
+                        Hapus Tampilan
+                    </button>
+                </form>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Aktivitas</th>
+                            <th>Sumber</th>
+                            <th>Perangkat IoT</th>
+                            <th>Waktu Aktivitas</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in aktivitas_sesi %}
+
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+
+                                <td>
+                                    <strong>
+                                        {{ item.get_aktivitas_display }}
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    <span class="badge source-badge">
+                                        {{ item.sumber|default:"Virtual IoT" }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ item.perangkat_id }}
+                                </td>
+
+                                <td>
+                                    {{ item.waktu|date:"d-m-Y H:i:s" }}
+                                </td>
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="5" class="empty">
+                                    Belum ada aktivitas dari perangkat IoT.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+    <!-- RIWAYAT SESI PEMBELAJARAN DARI IOT_SMART_JOURNAL_SESSION -->
+    <div class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Riwayat Sesi Pembelajaran</h2>
+
+                <p class="section-desc">
+                    Daftar sesi pembelajaran yang pernah dibuat
+                    melalui perangkat virtual.
+                </p>
+            </div>
+
+            <!-- HAPUS TAMPILAN RIWAYAT -->
+            <form
+                method="POST"
+                onsubmit="return confirm('Bersihkan tampilan riwayat? Data di database tidak akan dihapus.');"
+            >
+                {% csrf_token %}
+
+                <input
+                    type="hidden"
+                    name="aksi"
+                    value="bersihkan_riwayat"
+                >
+
+                <button type="submit" class="btn-clear">
+                    Hapus Tampilan
+                </button>
+            </form>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Sesi</th>
+                        <th>Kelas</th>
+                        <th>Mata Pelajaran</th>
+                        <th>Perangkat</th>
+                        <th>Status</th>
+                        <th>Waktu Mulai</th>
+                        <th>Waktu Selesai</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in riwayat %}
+
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>
+                                <strong>{{ item.nama_sesi }}</strong>
+                            </td>
+
+                            <td>{{ item.nama_kelas }}</td>
+
+                            <td>{{ item.nama_mapel }}</td>
+
+                            <td>{{ item.sesi.perangkat_id }}</td>
+
+                            <td>
+                                {% if item.sesi.status == 'berlangsung' %}
+                                    <span class="badge active-badge">
+                                        Berlangsung
+                                    </span>
+                                {% else %}
+                                    <span class="badge finished-badge">
+                                        Selesai
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ item.sesi.mulai_pada|date:"d-m-Y H:i:s" }}
+                            </td>
+
+                            <td>
+                                {% if item.sesi.selesai_pada %}
+                                    {{ item.sesi.selesai_pada|date:"d-m-Y H:i:s" }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="8" class="empty">
+                                Belum ada riwayat sesi yang ditampilkan.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

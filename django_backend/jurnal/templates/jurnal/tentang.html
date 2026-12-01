@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - JurnalGuru</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7f9fc;
+            color: #142b4a;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+       /* NAVBAR */
+        .navbar {
+            background: #fff;
+            border-bottom: 1px solid #e8edf5;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-content {
+            min-height: 76px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .logo {
+            color: #1769e0;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: -1px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #142b4a;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            font-size: 14px;
+            color: #52627a;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #1769e0;
+        }
+
+        .nav-links .nav-button {
+    background: #1769e0;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+        .nav-links .nav-button:hover {
+            background: #0e51b8;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #1769e0, #4789f5);
+            color: white;
+            padding: 75px 0;
+            text-align: center;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 6px 15px;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 720px;
+            margin: auto;
+            color: #eaf2ff;
+            font-size: 16px;
+        }
+
+        /* SECTION UMUM */
+        .section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            max-width: 680px;
+            margin: auto;
+            color: #718096;
+            font-size: 15px;
+        }
+
+        /* TENTANG */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .about-visual {
+            min-height: 330px;
+            background: linear-gradient(135deg, #eaf2ff, #d9e8ff);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .book-illustration {
+            width: 220px;
+            height: 245px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(23,105,224,0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 25px;
+            border-left: 8px solid #1769e0;
+        }
+
+        .book-illustration .book-icon {
+            font-size: 55px;
+            margin-bottom: 12px;
+        }
+
+        .book-illustration h3 {
+            font-size: 25px;
+            color: #1769e0;
+        }
+
+        .book-illustration p {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 5px;
+        }
+
+        .about-text h2 {
+            font-size: 30px;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .about-text p {
+            font-size: 15px;
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        /* VISI MISI */
+        .vision-section {
+            background: white;
+        }
+
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .vision-card {
+            padding: 32px;
+            border: 1px solid #e8edf5;
+            border-radius: 16px;
+            background: #ffffff;
+        }
+
+        .vision-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 13px;
+            background: #eaf2ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .vision-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .vision-card p,
+        .vision-card li {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .vision-card ul {
+            padding-left: 20px;
+        }
+
+        .vision-card li {
+            margin-bottom: 8px;
+        }
+
+        /* FITUR */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid #e8edf5;
+            border-radius: 15px;
+            padding: 28px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(25,65,120,0.08);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        /* CTA */
+        .cta-section {
+            padding: 0 0 70px;
+        }
+
+        .cta-box {
+            background: #eaf2ff;
+            border: 1px solid #d8e6ff;
+            border-radius: 18px;
+            text-align: center;
+            padding: 45px 25px;
+        }
+
+        .cta-box h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .cta-box p {
+            max-width: 650px;
+            margin: 0 auto 25px;
+            color: #52627a;
+            font-size: 15px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #1769e0;
+            color: white;
+            padding: 12px 23px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .cta-button:hover {
+            background: #0e51b8;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: white;
+            border-top: 1px solid #e8edf5;
+            padding: 28px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer p {
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+        }
+
+        .footer-links a {
+            color: #52627a;
+        }
+
+        .footer-links a:hover {
+            color: #1769e0;
+        }
+
+       @media (max-width: 850px) {
+            .nav-content {
+                padding: 18px 0;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                gap: 13px;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+
+            .feature-grid,
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .benefit-grid {
+                gap: 25px;
+            }
+
+            .cta {
+                padding: 32px;
+            }
+        }
+
+        @media (max-width: 580px) {
+            .nav-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                justify-content: flex-start;
+                gap: 16px;
+                font-size: 12px;
+            }
+
+            .nav-links .nav-button {
+                padding: 8px 12px;
+            }
+
+            .hero {
+                padding: 65px 0;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .section {
+                padding: 45px 0;
+            }
+
+            .section-title h2,
+            .about-text h2 {
+                font-size: 25px;
+            }
+
+            .about-grid,
+            .vision-grid,
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-visual {
+                min-height: 280px;
+            }
+
+            .vision-card,
+            .feature-card {
+                padding: 24px;
+            }
+
+            .cta-box h2 {
+                font-size: 24px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="<?= base_url('/') ?>" class="logo">
+                Jurnal<span>Ku</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="{% url 'beranda' %}"
+   class="{% if request.resolver_match.url_name == 'beranda' %}active{% endif %}">
+   Beranda
+</a>
+               <a href="{% url 'tentang' %}"
+   class="{% if request.resolver_match.url_name == 'tentang' %}active{% endif %}">
+   Tentang
+</a>
+                <a href="{% url 'login' %}"class="nav-button">Login</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+
+            <span class="hero-label">Mengenal Jurnalku</span>
+
+            <h1>Tentang Jurnalku</h1>
+
+            <p>
+                Tujuan utama JurnalKu adalah membantu guru mengelola jurnal mengajar dan laporan perkembangan siswa dalam satu sistem. Selain itu, aplikasi ini diharapkan dapat meningkatkan efisiensi pekerjaan guru serta mempermudah orang tua dalam memperoleh informasi mengenai perkembangan anak.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- PROFIL JURNALKU -->
+    
+
+    <!-- VISI DAN MISI -->
+    <section class="section vision-section">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Visi dan Misi</h2>
+
+              
+            </div>
+
+            <div class="vision-grid">
+
+                <div class="vision-card">
+
+                    <div class="vision-icon">🎯</div>
+
+                    <h3>Visi</h3>
+
+                    <p>
+                        Menjadi aplikasi jurnal digital yang inovatif dan efektif dalam membantu guru mengelola catatan pembelajaran serta memantau perkembangan siswa secara terstruktur, transparan, dan mudah diakses oleh orang tua.
+                    </p>
+
+                </div>
+
+                <div class="vision-card">
+
+                    <div class="vision-icon">🚀</div>
+
+                    <h3>Misi</h3>
+
+                    <ul>
+                        <li>Digitalisasi Pencatatan: Mempermudah guru dalam mencatat kegiatan pembelajaran melalui jurnal digital.</li>
+                        <li>Pengelolaan Data: Menyediakan sistem pengelolaan data siswa dan riwayat jurnal yang terstruktur.</li>
+                        <li>Pemantauan Perkembangan: Membantu guru menyusun laporan perkembangan siswa secara berkala.</li>
+                        <li>Kemudahan Pelaporan: Menyediakan fitur ekspor jurnal dan laporan perkembangan siswa ke dalam format PDF.</li>
+                    </ul>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+   
+    <!-- CTA -->
+   
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <p>
+                &copy; <?= date('Y') ?> Jurnalku. Semua hak dilindungi.
+            </p>
+
+           
+
+        </div>
+    </footer>
+
+</body>
+</html>

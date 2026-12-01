@@ -1,0 +1,729 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Siswa - Jurnalku</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            padding: 30px;
+            color: #263445;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+            color: #1e293b;
+        }
+
+        .header p {
+            color: #64748b;
+            margin-top: 7px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 11px 17px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-block;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            opacity: .85;
+        }
+
+        .btn-back {
+            background: #64748b;
+        }
+
+        .btn-add {
+            background: #2563eb;
+        }
+
+        .btn-edit {
+            background: #f59e0b;
+            padding: 8px 12px;
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            padding: 8px 12px;
+        }
+
+        .alert {
+            padding: 13px 16px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 23px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.05);
+        }
+
+        .table-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .table-top h2 {
+            font-size: 19px;
+        }
+
+        .search-box {
+            width: 320px;
+            max-width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #dbe2ea;
+            border-radius: 7px;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: #2563eb;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        thead {
+            background: #f1f5f9;
+        }
+
+        th, td {
+            padding: 15px 13px;
+            text-align: left;
+            border-bottom: 1px solid #e5eaf0;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        th {
+            color: #475569;
+            font-weight: 600;
+        }
+
+        td {
+            color: #334155;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .id-badge {
+            display: inline-block;
+            min-width: 30px;
+            padding: 7px 9px;
+            text-align: center;
+            background: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .nis-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            background: #f1f5f9;
+            color: #475569;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .kelas-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .ortu-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            background: #f3e8ff;
+            color: #7e22ce;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #94a3b8;
+        }
+
+        .total {
+            margin-top: 18px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .no-result {
+            display: none;
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .header-buttons {
+                width: 100%;
+            }
+
+            .header-buttons .btn {
+                flex: 1;
+                text-align: center;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+
+        <div>
+            <h1>Data Siswa</h1>
+            <p>Kelola dan lihat data siswa yang terdaftar di Jurnalku.</p>
+        </div>
+
+        <div class="header-buttons">
+
+            <a href="{% url 'dashboard_guru' %}" class="btn btn-back">
+                Kembali
+            </a>
+
+            <a href="{% url 'tambah_siswa_guru' %}" class="btn btn-add">
+                + Tambah Siswa
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- NOTIFIKASI DJANGO -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert
+                {% if message.tags == 'success' %}
+                    alert-success
+                {% else %}
+                    alert-error
+                {% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- TABEL SISWA -->
+    <div class="card">
+
+        <div class="table-top">
+
+            <h2>Daftar Siswa</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                class="search-box"
+                placeholder="Cari nama, orang tua, NIS, atau kelas..."
+                autocomplete="off"
+            >
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table id="siswaTable">
+
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Siswa</th>
+                        <th>Orang Tua</th>
+                        <th>NIS</th>
+                        <th>Kelas</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="siswaBody">
+
+                    <tr>
+                        <td colspan="6" class="empty">
+                            Memuat data siswa...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <div class="no-result" id="noResult">
+                Data siswa yang dicari tidak ditemukan.
+            </div>
+
+        </div>
+
+        <!-- TOTAL SISWA -->
+        <div class="total">
+            Total siswa:
+            <strong id="totalSiswa">0</strong>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CSRF TOKEN -->
+<form id="csrfForm" style="display:none;">
+    {% csrf_token %}
+</form>
+
+<script>
+    // =====================================
+    // KONFIGURASI API
+    // =====================================
+
+    const API_URL = "{% url 'api-siswa-list' %}";
+
+    const API_DETAIL_TEMPLATE =
+        "{% url 'api-siswa-detail' pk=0 %}";
+
+    const EDIT_URL_TEMPLATE =
+        "{% url 'edit_siswa_guru' 0 %}";
+
+
+    // =====================================
+    // ELEMENT HTML
+    // =====================================
+
+    const siswaBody = document.getElementById('siswaBody');
+    const searchInput = document.getElementById('searchInput');
+    const totalSiswa = document.getElementById('totalSiswa');
+    const noResult = document.getElementById('noResult');
+
+    let daftarSiswa = [];
+
+
+    // =====================================
+    // CSRF TOKEN
+    // =====================================
+
+    function getCSRFToken() {
+        return document.querySelector(
+            '#csrfForm input[name="csrfmiddlewaretoken"]'
+        ).value;
+    }
+
+
+    // =====================================
+    // MEMBUAT URL DETAIL API
+    // =====================================
+
+    function getDetailAPI(id) {
+        return API_DETAIL_TEMPLATE.replace(/0(?=\/?$)/, id);
+    }
+
+
+    // =====================================
+    // MEMBUAT URL EDIT
+    // =====================================
+
+    function getEditURL(id) {
+        return EDIT_URL_TEMPLATE.replace(/0(?=\/?$)/, id);
+    }
+
+
+    // =====================================
+    // MENAMPILKAN DATA SISWA
+    // =====================================
+
+    function tampilkanSiswa(data) {
+
+        siswaBody.innerHTML = '';
+
+        if (!data || data.length === 0) {
+
+            siswaBody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty">
+                        Belum ada data siswa.
+                    </td>
+                </tr>
+            `;
+
+            totalSiswa.textContent = '0';
+            noResult.style.display = 'none';
+
+            return;
+        }
+
+        data.forEach(function(siswa, index) {
+
+            const row = document.createElement('tr');
+            row.className = 'siswa-row';
+
+            const values = [
+                {
+                    tag: 'span',
+                    className: 'id-badge',
+                    value: index + 1
+                },
+                {
+                    tag: 'span',
+                    className: '',
+                    value: siswa.nama || '-'
+                },
+                {
+                    tag: 'span',
+                    className: 'ortu-badge',
+                    value: siswa.nama_ortu || '-'
+                },
+                {
+                    tag: 'span',
+                    className: 'nis-badge',
+                    value: siswa.nis || '-'
+                },
+                {
+                    tag: 'span',
+                    className: 'kelas-badge',
+                    value: siswa.nama_kelas || '-'
+                }
+            ];
+
+            values.forEach(function(item) {
+
+                const td = document.createElement('td');
+                const span = document.createElement(item.tag);
+
+                span.className = item.className;
+                span.textContent = item.value;
+
+                td.appendChild(span);
+                row.appendChild(td);
+
+            });
+
+            // KOLOM AKSI
+            const actionTd = document.createElement('td');
+
+            const actions = document.createElement('div');
+            actions.className = 'actions';
+
+            // TOMBOL EDIT
+            const editButton = document.createElement('a');
+
+            editButton.href = getEditURL(siswa.id);
+            editButton.className = 'btn btn-edit';
+            editButton.textContent = 'Edit';
+
+            // TOMBOL HAPUS
+            const deleteButton = document.createElement('button');
+
+            deleteButton.type = 'button';
+            deleteButton.className = 'btn btn-delete';
+            deleteButton.textContent = 'Hapus';
+
+            deleteButton.addEventListener('click', function() {
+                hapusSiswa(siswa.id);
+            });
+
+            actions.appendChild(editButton);
+            actions.appendChild(deleteButton);
+
+            actionTd.appendChild(actions);
+            row.appendChild(actionTd);
+
+            siswaBody.appendChild(row);
+
+        });
+
+        totalSiswa.textContent = data.length;
+
+        filterSiswa();
+    }
+
+
+    // =====================================
+    // MENGAMBIL DATA DARI REST API
+    // =====================================
+
+    async function loadSiswa() {
+
+        siswaBody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    Memuat data siswa...
+                </td>
+            </tr>
+        `;
+
+        try {
+
+            const response = await fetch(API_URL, {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json'
+                },
+                credentials: 'same-origin'
+            });
+
+            if (response.status === 403) {
+                throw new Error(
+                    'Akses ditolak. Pastikan kamu sudah login sebagai Guru.'
+                );
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    'Gagal mengambil data siswa. HTTP ' + response.status
+                );
+            }
+
+            const data = await response.json();
+
+            if (!Array.isArray(data)) {
+                throw new Error('Format respons API tidak sesuai.');
+            }
+
+            daftarSiswa = data;
+
+            tampilkanSiswa(daftarSiswa);
+
+        } catch (error) {
+
+            console.error('API Error:', error);
+
+            siswaBody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty"></td>
+                </tr>
+            `;
+
+            siswaBody.querySelector('.empty').textContent =
+                error.message;
+
+            totalSiswa.textContent = '0';
+
+        }
+    }
+
+
+    // =====================================
+    // PENCARIAN DATA SISWA
+    // =====================================
+
+    function filterSiswa() {
+
+        const keyword = searchInput.value.toLowerCase().trim();
+
+        const hasilFilter = daftarSiswa.filter(function(siswa) {
+
+            const isiData = [
+                siswa.nama,
+                siswa.nama_ortu,
+                siswa.nis,
+                siswa.nama_kelas
+            ].join(' ').toLowerCase();
+
+            return isiData.includes(keyword);
+
+        });
+
+        const rows = siswaBody.querySelectorAll('.siswa-row');
+
+        rows.forEach(function(row) {
+            row.style.display = 'none';
+        });
+
+        hasilFilter.forEach(function(siswa) {
+
+            const row = Array.from(rows).find(function(item) {
+                const editLink = item.querySelector('.btn-edit');
+                return editLink &&
+                    editLink.href === new URL(
+                        getEditURL(siswa.id),
+                        window.location.origin
+                    ).href;
+            });
+
+            if (row) {
+                row.style.display = '';
+            }
+
+        });
+
+        totalSiswa.textContent = hasilFilter.length;
+
+        noResult.style.display =
+            hasilFilter.length === 0 && daftarSiswa.length > 0
+                ? 'block'
+                : 'none';
+
+    }
+
+    searchInput.addEventListener('input', filterSiswa);
+
+
+    // =====================================
+    // HAPUS SISWA MENGGUNAKAN DELETE API
+    // =====================================
+
+    
+async function hapusSiswa(id) {
+
+    const konfirmasi = confirm(
+        'Yakin ingin menghapus siswa ini?'
+    );
+
+    if (!konfirmasi) return;
+
+    try {
+
+        const url = getDetailAPI(id);
+
+        console.log('DELETE URL:', url);
+        console.log('ID Siswa:', id);
+
+        const response = await fetch(url, {
+            method: 'DELETE',
+            headers: {
+                'X-CSRFToken': getCSRFToken(),
+                'Accept': 'application/json'
+            },
+            credentials: 'same-origin'
+        });
+
+        const responseText = await response.text();
+
+        console.log('HTTP Status:', response.status);
+        console.log('Response:', responseText);
+
+        if (!response.ok) {
+
+    let pesan = 'Gagal menghapus data siswa.';
+
+    try {
+        const hasil = JSON.parse(responseText);
+        pesan = hasil.detail || pesan;
+    } catch (e) {
+        pesan = responseText || pesan;
+    }
+
+    throw new Error(pesan);
+}
+
+        alert('Data siswa berhasil dihapus.');
+
+        await loadSiswa();
+
+    } catch (error) {
+
+        console.error('DELETE ERROR:', error);
+
+        alert('Gagal menghapus siswa:\n' + error.message);
+
+    }
+}
+
+
+    // =====================================
+    // JALANKAN API SAAT HALAMAN DIBUKA
+    // =====================================
+
+    document.addEventListener('DOMContentLoaded', function() {
+        loadSiswa();
+    });
+
+</script>
+
+</body>
+</html>

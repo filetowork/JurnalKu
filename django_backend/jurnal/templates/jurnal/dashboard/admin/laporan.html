@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan - Jurnalku</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            padding: 30px;
+            color: #263445;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .btn-back {
+            display: block;
+            width: fit-content;
+            margin-left: auto;
+            margin-bottom: 20px;
+            padding: 10px 17px;
+            background: #64748b;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .btn-back:hover {
+            background: #475569;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h2 {
+            font-size: 25px;
+            color: #1e293b;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card-header h3 {
+            font-size: 18px;
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        .total {
+            font-size: 12px;
+            color: #64748b;
+            background: #eff6ff;
+            padding: 7px 12px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        thead {
+            background: #eff6ff;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 13px;
+        }
+
+        th {
+            color: #334155;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        td {
+            color: #64748b;
+            vertical-align: top;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .btn-delete {
+            border: none;
+            background: #ef4444;
+            color: white;
+            padding: 8px 13px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .ringkasan {
+            min-width: 200px;
+            max-width: 350px;
+            line-height: 1.6;
+            white-space: normal;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .message.error {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .message.success {
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 15px;
+            }
+
+            .card {
+                padding: 17px;
+            }
+
+            .card-header {
+                align-items: flex-start;
+                gap: 10px;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TOMBOL KEMBALI -->
+    <a href="{% url 'dashboard_admin' %}" class="btn-back">
+        ← Kembali
+    </a>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h2>Data Laporan</h2>
+        <p>Kelola data laporan orang tua dan laporan siswa.</p>
+    </div>
+
+    <!-- NOTIFIKASI -->
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message
+                    {% if message.tags == 'error' %}error
+                    {% elif message.tags == 'success' %}success
+                    {% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- ================================= -->
+    <!-- LAPORAN ORANG TUA -->
+    <!-- ================================= -->
+
+    <div class="card">
+
+        <div class="card-header">
+            <h3>Laporan Orang Tua</h3>
+
+            <span class="total">
+                Total: {{ laporanOrangTua|length }} Data
+            </span>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Siswa</th>
+                        <th>Nama Orang Tua</th>
+                        <th>Periode</th>
+                        <th>Isi Laporan</th>
+                        <th>Tanggal Kirim</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for row in laporanOrangTua %}
+
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>
+                                {{ row.nama_siswa|default:"-" }}
+                            </td>
+
+                            <td>
+                                {{ row.nama_ortu|default:"-" }}
+                            </td>
+
+                            <td>
+                                {{ row.periode|default:"-" }}
+                            </td>
+
+                            <td class="ringkasan">
+                                {{ row.ringkasan|default:"-" }}
+                            </td>
+
+                            <td>
+                                {{ row.tanggal_kirim|default:"-" }}
+                            </td>
+
+                            <td>
+                                <form
+                                    action="{% url 'hapus_laporan_orang_tua' row.id %}"
+                                    method="POST"
+                                    onsubmit="return confirm('Yakin ingin menghapus laporan orang tua ini?')"
+                                >
+                                    {% csrf_token %}
+
+                                    <button type="submit" class="btn-delete">
+                                        Hapus
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="7" class="empty">
+                                Belum ada data laporan orang tua.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <!-- ================================= -->
+    <!-- LAPORAN SISWA -->
+    <!-- ================================= -->
+
+    <div class="card">
+
+        <div class="card-header">
+            <h3>Laporan Siswa</h3>
+
+            <span class="total">
+                Total: {{ laporanSiswa|length }} Data
+            </span>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Guru</th>
+                        <th>Nama Siswa</th>
+                        <th>Periode</th>
+                        <th>Ringkasan Laporan</th>
+                        <th>Status</th>
+                        <th>Tanggal Dibuat</th>
+                        <th>Terakhir Diperbarui</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for row in laporanSiswa %}
+
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>
+                                {{ row.nama_guru|default:"-" }}
+                            </td>
+
+                            <td>
+                                {{ row.nama_siswa|default:"-" }}
+                            </td>
+
+                            <td>
+                                {{ row.periode|default:"-" }}
+                            </td>
+
+                            <td class="ringkasan">
+                                {{ row.ringkasan|default:"-" }}
+                            </td>
+
+                            <td>
+                                <span class="status">
+                                    {{ row.status|default:"-" }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ row.created_at|date:"d-m-Y H:i"|default:"-" }}
+                            </td>
+
+                            <td>
+                                {{ row.updated_at|date:"d-m-Y H:i"|default:"-" }}
+                            </td>
+
+                            <td>
+                                <form
+                                    action="{% url 'hapus_laporan_siswa' row.id %}"
+                                    method="POST"
+                                    onsubmit="return confirm('Yakin ingin menghapus laporan siswa ini?')"
+                                >
+                                    {% csrf_token %}
+
+                                    <button type="submit" class="btn-delete">
+                                        Hapus
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="9" class="empty">
+                                Belum ada data laporan siswa.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

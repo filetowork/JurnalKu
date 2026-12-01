@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekap Jurnal Guru - Jurnalku</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #263445;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        /* HEADER */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        /* TOMBOL KEMBALI */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #64748b;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+            white-space: nowrap;
+        }
+
+        .btn-back:hover {
+            background: #475569;
+        }
+
+        /* CARD */
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.04);
+            margin-bottom: 22px;
+        }
+
+        .filter-title {
+            font-size: 17px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        /* FILTER */
+        .filter-form {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #475569;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce3ed;
+            border-radius: 7px;
+            outline: none;
+            background: white;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2563eb;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            border: none;
+            padding: 11px 17px;
+            border-radius: 7px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: .2s;
+        }
+
+        .btn-filter {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-filter:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-reset {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-reset:hover {
+            background: #cbd5e1;
+        }
+
+        .btn-print {
+            background: #16a34a;
+            color: white;
+        }
+
+        .btn-print:hover {
+            background: #15803d;
+        }
+
+        /* HEADER TABEL */
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .table-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        /* TABEL */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        thead {
+            background: #eff6ff;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 13px;
+        }
+
+        th {
+            color: #334155;
+            font-weight: 700;
+        }
+
+        td {
+            color: #64748b;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #94a3b8;
+        }
+
+        /* TOTAL JURNAL */
+        .table-footer {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .total-jurnal {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .total-jurnal strong {
+            color: #2563eb;
+            font-size: 15px;
+        }
+
+        /* NOTIFIKASI */
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .message.error {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-back {
+                width: fit-content;
+            }
+
+            .filter-form {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
+
+        /* CETAK */
+        @media print {
+            @page {
+                size: landscape;
+                margin: 12mm;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            .filter-card,
+            .btn-print,
+            .btn-back,
+            .messages {
+                display: none !important;
+            }
+
+            .card {
+                box-shadow: none;
+                padding: 0;
+                margin: 0;
+                border-radius: 0;
+            }
+
+            .table-header {
+                margin-bottom: 15px;
+            }
+
+            .table-wrapper {
+                overflow: visible;
+            }
+
+            table {
+                width: 100%;
+                min-width: 100%;
+            }
+
+            th, td {
+                color: black;
+                border: 1px solid #999;
+                font-size: 9px;
+                padding: 7px 5px;
+            }
+
+            thead {
+                background: #e5e7eb !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .table-footer {
+                border-top: 1px solid #999;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="topbar">
+
+        <div class="header">
+            <h2>Rekap Jurnal Guru</h2>
+            <p>Daftar rekapitulasi kegiatan jurnal mengajar guru.</p>
+        </div>
+
+        <a href="{% url 'dashboard_admin' %}" class="btn-back">
+            ← Kembali
+        </a>
+
+    </div>
+
+    <!-- NOTIFIKASI -->
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {% if message.tags == 'error' %}error{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- FILTER -->
+    <div class="card filter-card">
+
+        <div class="filter-title">
+            Filter Data Jurnal
+        </div>
+
+        <form action="{% url 'admin_jurnal' %}" method="GET">
+
+            <div class="filter-form">
+
+                <!-- FILTER GURU -->
+                <div class="form-group">
+                    <label for="guru_id">Nama Guru</label>
+
+                    <select name="guru_id" id="guru_id">
+
+    <option value="" {% if not guru_id %}selected{% endif %}>
+        Semua Guru
+    </option>
+
+    {% for g in guru %}
+        <option
+            value="{{ g.id }}"
+            {% if guru_id|stringformat:"s" == g.id|stringformat:"s" and guru_id %}selected{% endif %}
+        >
+            {{ g.user.nama }}
+        </option>
+    {% endfor %}
+
+</select>
+                </div>
+
+                <!-- TANGGAL MULAI -->
+                <div class="form-group">
+                    <label for="tanggal_mulai">Dari Tanggal</label>
+
+                    <input
+                        type="date"
+                        name="tanggal_mulai"
+                        id="tanggal_mulai"
+                        value="{{ tanggal_mulai|default:'' }}"
+                    >
+                </div>
+
+                <!-- TANGGAL SELESAI -->
+                <div class="form-group">
+                    <label for="tanggal_selesai">Sampai Tanggal</label>
+
+                    <input
+                        type="date"
+                        name="tanggal_selesai"
+                        id="tanggal_selesai"
+                        value="{{ tanggal_selesai|default:'' }}"
+                    >
+                </div>
+
+            </div>
+
+            <div class="filter-actions">
+
+                <button type="submit" class="btn btn-filter">
+                    Cari Data
+                </button>
+
+                <a href="{% url 'admin_jurnal' %}" class="btn btn-reset">
+                    Reset
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- TABEL REKAP -->
+    <div class="card" id="areaCetak">
+
+        <div class="table-header">
+
+            <h3>Data Rekap Jurnal Guru</h3>
+
+            <button
+                type="button"
+                onclick="cetakRekap()"
+                class="btn btn-print"
+            >
+                Cetak Rekap
+            </button>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Guru</th>
+                        <th>Tanggal</th>
+                        <th>Mata Pelajaran</th>
+                        <th>Kelas</th>
+                        <th>Topik</th>
+                        <th>Kegiatan</th>
+                        <th>Jumlah Hadir</th>
+                        <th>Catatan</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for row in jurnal %}
+
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ row.nama_guru|default:"-" }}</td>
+                            <td>{{ row.tanggal|date:"d-m-Y"|default:"-" }}</td>
+                            <td>{{ row.nama_mapel|default:"-" }}</td>
+                            <td>{{ row.nama_kelas|default:"-" }}</td>
+                            <td>{{ row.topik|default:"-" }}</td>
+                            <td>{{ row.kegiatan|default:"-" }}</td>
+                            <td>{{ row.jumlah_hadir|default:"0" }}</td>
+                            <td>{{ row.catatan|default:"-" }}</td>
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="9" class="empty">
+                                Belum ada data jurnal guru.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- TOTAL JURNAL -->
+        <div class="table-footer">
+
+            <div class="total-jurnal">
+                Total Jurnal:
+                <strong>{{ totalJurnal|default:0 }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function cetakRekap() {
+        window.print();
+    }
+</script>
+
+</body>
+</html>

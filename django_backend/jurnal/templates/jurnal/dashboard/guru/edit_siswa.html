@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Siswa - Jurnalku</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            padding: 30px;
+            color: #263445;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+            color: #1e293b;
+        }
+
+        .header p {
+            color: #64748b;
+            margin-top: 7px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dbe2ea;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            border-color: #2563eb;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-back {
+            background: #64748b;
+        }
+
+        .btn-back:hover {
+            background: #475569;
+        }
+
+        .btn-save {
+            background: #2563eb;
+        }
+
+        .btn-save:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-save:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .alert {
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .buttons {
+                flex-direction: column-reverse;
+            }
+
+            .buttons .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Edit Siswa</h1>
+        <p>Perbarui informasi data siswa.</p>
+    </div>
+
+    <div class="card">
+
+        <!-- NOTIFIKASI API -->
+        <div id="apiMessage" style="display:none;"></div>
+
+        <form id="formEditSiswa">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="nama">Nama Siswa</label>
+                <input
+                    type="text"
+                    id="nama"
+                    name="nama"
+                    value="{{ siswa.nama }}"
+                    placeholder="Masukkan nama siswa"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="nama_ortu">Nama Orang Tua</label>
+                <input
+                    type="text"
+                    id="nama_ortu"
+                    name="nama_ortu"
+                    value="{{ siswa.nama_ortu }}"
+                    placeholder="Masukkan nama orang tua"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="nis">NIS</label>
+                <input
+                    type="text"
+                    id="nis"
+                    name="nis"
+                    value="{{ siswa.nis }}"
+                    placeholder="Masukkan NIS siswa"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="kelas">Kelas</label>
+
+                <select name="kelas" id="kelas" required>
+                    <option value="">-- Pilih Kelas --</option>
+
+                    {% for k in kelas %}
+                        <option
+                            value="{{ k.id }}"
+                            {% if siswa.kelas_id == k.id %}selected{% endif %}
+                        >
+                            {{ k.nama_kelas }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="buttons">
+
+                <a href="{% url 'data_siswa_guru' %}" class="btn btn-back">
+                    Batal
+                </a>
+
+                <button
+                    type="submit"
+                    id="btnSimpan"
+                    class="btn btn-save"
+                >
+                    Simpan Perubahan
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    const form = document.getElementById('formEditSiswa');
+    const btnSimpan = document.getElementById('btnSimpan');
+    const apiMessage = document.getElementById('apiMessage');
+
+    // ID siswa dari Django
+    const siswaId = "{{ siswa.id|escapejs }}";
+
+    // Mengambil CSRF Token
+    function getCSRFToken() {
+        const input = document.querySelector(
+            '[name=csrfmiddlewaretoken]'
+        );
+
+        return input ? input.value : '';
+    }
+
+    // Menampilkan notifikasi
+    function tampilkanPesan(pesan, tipe) {
+        apiMessage.textContent = pesan;
+        apiMessage.className = 'alert alert-' + tipe;
+        apiMessage.style.display = 'block';
+    }
+
+    // Membaca pesan error dari DRF
+    function formatError(data) {
+
+        if (typeof data === 'string') {
+            return data;
+        }
+
+        if (data.detail) {
+            return data.detail;
+        }
+
+        let pesan = [];
+
+        for (const field in data) {
+
+            const error = data[field];
+
+            if (Array.isArray(error)) {
+                pesan.push(field + ': ' + error.join(', '));
+            } else {
+                pesan.push(field + ': ' + error);
+            }
+        }
+
+        return pesan.join(' | ') || 'Terjadi kesalahan.';
+    }
+
+    // KIRIM PERUBAHAN KE REST API
+    form.addEventListener('submit', async function(event) {
+
+        event.preventDefault();
+
+        apiMessage.style.display = 'none';
+
+        const dataSiswa = {
+            nama: document.getElementById('nama').value.trim(),
+            nama_ortu: document.getElementById('nama_ortu').value.trim(),
+            nis: document.getElementById('nis').value.trim(),
+            kelas: Number(document.getElementById('kelas').value)
+        };
+
+        if (!dataSiswa.kelas) {
+            tampilkanPesan(
+                'Silakan pilih kelas terlebih dahulu.',
+                'error'
+            );
+            return;
+        }
+
+        btnSimpan.disabled = true;
+        btnSimpan.textContent = 'Menyimpan...';
+
+        try {
+
+            const response = await fetch(
+                `/api/siswa/${encodeURIComponent(siswaId)}/`,
+                {
+                    method: 'PATCH',
+
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCSRFToken(),
+                        'Accept': 'application/json'
+                    },
+
+                    credentials: 'same-origin',
+
+                    body: JSON.stringify(dataSiswa)
+                }
+            );
+
+            const hasil = await response.json();
+
+            if (!response.ok) {
+                throw new Error(formatError(hasil));
+            }
+
+            tampilkanPesan(
+                'Data siswa berhasil diperbarui!',
+                'success'
+            );
+
+            btnSimpan.textContent = 'Berhasil';
+
+            setTimeout(function() {
+                window.location.href = "{% url 'data_siswa_guru' %}";
+            }, 1200);
+
+        } catch (error) {
+
+            tampilkanPesan(
+                'Gagal memperbarui data siswa: ' + error.message,
+                'error'
+            );
+
+            btnSimpan.disabled = false;
+            btnSimpan.textContent = 'Simpan Perubahan';
+
+        }
+
+    });
+</script>
+
+</body>
+</html>

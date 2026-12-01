@@ -1,0 +1,869 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JurnalGuru - Sistem Jurnal Mengajar Guru</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #172b4d;
+            background: #fff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #fff;
+            border-bottom: 1px solid #e8edf5;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-content {
+            min-height: 76px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .logo {
+            color: #1769e0;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: -1px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #142b4a;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            font-size: 14px;
+            color: #52627a;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #1769e0;
+        }
+
+        .nav-links .nav-button {
+    background: #1769e0;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+        .nav-links .nav-button:hover {
+            background: #0e51b8;
+        }
+
+        /* HERO DENGAN BACKGROUND FOTO GURU */
+        .hero {
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(8, 28, 61, 0.92) 0%,
+                    rgba(8, 28, 61, 0.78) 52%,
+                    rgba(8, 28, 61, 0.35) 100%
+                ),
+                url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=2000&q=85');
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 520px;
+            padding: 100px 0;
+            display: flex;
+            align-items: center;
+            color: #fff;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: rgba(255,255,255,.14);
+            border: 1px solid rgba(255,255,255,.3);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 60px);
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #8fc0ff;
+        }
+
+        .hero-description {
+            max-width: 620px;
+            color: #e0eaf8;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: #1769e0;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #0e51b8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,.12);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,.55);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,.22);
+        }
+
+        .hero-note {
+            margin-top: 23px;
+            color: #e0eaf8;
+            font-size: 13px;
+        }
+
+        /* STATISTIK */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 32px 0;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .stat {
+            padding: 8px 18px;
+            border-right: 1px solid #e7edf5;
+        }
+
+        .stat:last-child {
+            border-right: none;
+        }
+
+        .stat strong {
+            display: block;
+            color: #1769e0;
+            font-size: 21px;
+            margin-bottom: 4px;
+        }
+
+        .stat span {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        /* SECTION */
+        .section {
+            padding: 70px 0;
+        }
+
+        .section-label {
+            color: #1769e0;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        .section-heading {
+            font-size: 32px;
+            letter-spacing: -.8px;
+            margin-top: 8px;
+            margin-bottom: 10px;
+        }
+
+        .section-description {
+            color: #718096;
+            font-size: 15px;
+            margin-bottom: 30px;
+            max-width: 680px;
+        }
+
+        /* FITUR SISTEM */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            border: 1px solid #e6ebf3;
+            padding: 27px 23px;
+            border-radius: 13px;
+            background: #fff;
+            transition: .2s;
+        }
+
+        .feature-card:hover {
+            border-color: #8bb8ff;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(30,80,140,.07);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e9f2ff;
+            color: #1769e0;
+            border-radius: 12px;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .feature-card p {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        /* MANFAAT */
+        .benefit-section {
+            background: #f7f9fc;
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .benefit-image {
+            min-height: 360px;
+            border-radius: 16px;
+            background:
+                linear-gradient(
+                    0deg,
+                    rgba(8,28,61,.12),
+                    rgba(8,28,61,.04)
+                ),
+                url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=85');
+
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 15px 35px rgba(20,43,74,.12);
+        }
+
+        .benefit-content h2 {
+            font-size: 30px;
+            line-height: 1.3;
+            margin: 10px 0 15px;
+        }
+
+        .benefit-content > p {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 23px;
+        }
+
+        .benefit-list {
+            display: grid;
+            gap: 17px;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 13px;
+            align-items: flex-start;
+        }
+
+        .check-icon {
+            flex-shrink: 0;
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            background: #e4f7ec;
+            color: #17834c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .benefit-item h3 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .benefit-item p {
+            font-size: 13px;
+            color: #718096;
+        }
+
+        /* ALUR */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .step-card {
+            padding: 24px;
+            border: 1px solid #e6ebf3;
+            border-radius: 12px;
+        }
+
+        .step-number {
+            width: 39px;
+            height: 39px;
+            background: #1769e0;
+            color: #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .step-card h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .step-card p {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        /* CTA */
+        .cta {
+            margin-top: 20px;
+            margin-bottom: 70px;
+            background: #155dc2;
+            color: #fff;
+            border-radius: 16px;
+            padding: 45px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .cta h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .cta p {
+            color: #dbeafe;
+            font-size: 14px;
+        }
+
+        .cta a {
+            display: inline-block;
+            background: #fff;
+            color: #155dc2;
+            padding: 13px 21px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .cta a:hover {
+            background: #eaf2ff;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #f7f9fc;
+            border-top: 1px solid #e7edf5;
+            padding: 35px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .footer p {
+            color: #718096;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            .nav-content {
+                padding: 18px 0;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                gap: 13px;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+
+            .feature-grid,
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .benefit-grid {
+                gap: 25px;
+            }
+
+            .cta {
+                padding: 32px;
+            }
+        }
+
+        @media (max-width: 580px) {
+            .nav-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                justify-content: flex-start;
+                gap: 16px;
+                font-size: 12px;
+            }
+
+            .nav-links .nav-button {
+                padding: 8px 12px;
+            }
+
+            .hero {
+                min-height: 0;
+                padding: 65px 0;
+                background-position: center;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .stat {
+                border-right: none;
+                border-bottom: 1px solid #e7edf5;
+                padding: 12px 0;
+            }
+
+            .stat:last-child {
+                border-bottom: none;
+            }
+
+            .section {
+                padding: 48px 0;
+            }
+
+            .section-heading {
+                font-size: 26px;
+            }
+
+            .feature-grid,
+            .steps-grid,
+            .benefit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .benefit-image {
+                min-height: 260px;
+            }
+
+            .benefit-content h2 {
+                font-size: 26px;
+            }
+
+            .cta {
+                margin-bottom: 45px;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 28px 22px;
+            }
+
+            .cta h2 {
+                font-size: 24px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="<?= base_url('/') ?>" class="logo">
+                Jurnal<span>Ku</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="{% url 'beranda' %}"
+   class="{% if request.resolver_match.url_name == 'beranda' %}active{% endif %}">
+   Beranda
+</a>
+                <a href="{% url 'tentang' %}"
+   class="{% if request.resolver_match.url_name == 'tentang' %}active{% endif %}">
+   Tentang
+</a>
+                <a href="{% url 'login' %}"class="nav-button">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="eyebrow">
+                        SISTEM JURNAL MENGAJAR GURU
+                    </span>
+
+                    <h1>
+                        Catat kegiatan mengajar.<br>
+                        <span>Kelola pembelajaran.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Sistem Jurnalku membantu guru mencatat kegiatan
+                        pembelajaran, mendokumentasikan materi, dan menyusun
+                        laporan mengajar secara lebih rapi dan terstruktur.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="{% url 'login' %}" class="btn-primary">
+                            Mulai Sekarang →
+                        </a>
+
+                        <a href="{% url 'tentang' %}" class="btn-secondary">
+                            Pelajari Sistem
+                        </a>
+                    </div>
+
+                    <p class="hero-note">
+                        Satu sistem untuk mendukung pencatatan kegiatan mengajar
+                        yang lebih terorganisasi.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INFORMASI UTAMA -->
+        <section class="container stats">
+            <div class="stat">
+                <strong>Jurnal Harian</strong>
+                <span>Pencatatan aktivitas mengajar setiap hari</span>
+            </div>
+
+            <div class="stat">
+                <strong>Dokumentasi</strong>
+                <span>Catatan materi dan kegiatan pembelajaran</span>
+            </div>
+
+            <div class="stat">
+                <strong>Laporan Mengajar</strong>
+                <span>Rekap kegiatan pembelajaran secara terstruktur</span>
+            </div>
+        </section>
+
+        <!-- FITUR -->
+        <section class="section" id="fitur">
+            <div class="container">
+                <span class="section-label">FITUR SISTEM</span>
+
+                <h2 class="section-heading">
+                    Mendukung aktivitas mengajar guru
+                </h2>
+
+                <p class="section-description">
+                    Jurnalku dirancang untuk membantu pencatatan kegiatan
+                    pembelajaran agar lebih mudah dikelola dan ditinjau kembali.
+                </p>
+
+                <div class="feature-grid">
+
+                    <article class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h3>Jurnal Mengajar Harian</h3>
+                        <p>
+                            Catat tanggal, mata pelajaran, kelas, materi,
+                            dan aktivitas pembelajaran yang telah dilakukan.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3>Catatan Materi</h3>
+                        <p>
+                            Dokumentasikan materi pembelajaran dan kegiatan
+                            kelas sebagai referensi untuk pertemuan berikutnya.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Rekap Kegiatan</h3>
+                        <p>
+                            Bantu guru meninjau kembali catatan mengajar
+                            dan menyiapkan laporan kegiatan pembelajaran.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">📅</div>
+                        <h3>Riwayat Mengajar</h3>
+                        <p>
+                            Susun catatan kegiatan mengajar berdasarkan tanggal
+                            agar riwayat pembelajaran mudah ditemukan.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">📂</div>
+                        <h3>Dokumentasi Kegiatan</h3>
+                        <p>
+                            Simpan informasi kegiatan pembelajaran secara
+                            sistematis untuk mendukung administrasi guru.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">🔐</div>
+                        <h3>Akses Pengguna</h3>
+                        <p>
+                            Sediakan akses sistem berdasarkan peran pengguna
+                            yang telah ditentukan oleh sekolah.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- MANFAAT -->
+        <section class="section benefit-section">
+            <div class="container benefit-grid">
+
+                <div class="benefit-image" role="img"
+                     aria-label="Suasana kegiatan pembelajaran di kelas">
+                </div>
+
+                <div class="benefit-content">
+                    <span class="section-label">MANFAAT SISTEM</span>
+
+                    <h2>
+                        Administrasi mengajar lebih tertata dan mudah ditinjau
+                    </h2>
+
+                    <p>
+                        Dengan jurnal mengajar yang terdokumentasi secara
+                        teratur, guru dapat melihat kembali kegiatan yang
+                        telah dilaksanakan dan menyusun catatan pembelajaran
+                        dengan lebih sistematis.
+                    </p>
+
+                    <div class="benefit-list">
+
+                        <div class="benefit-item">
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <h3>Pencatatan lebih terstruktur</h3>
+                                <p>
+                                    Informasi kegiatan mengajar disusun dalam
+                                    format jurnal yang konsisten.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="benefit-item">
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <h3>Mudah meninjau riwayat</h3>
+                                <p>
+                                    Catatan pembelajaran dapat digunakan kembali
+                                    sebagai bahan evaluasi kegiatan mengajar.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="benefit-item">
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <h3>Mendukung penyusunan laporan</h3>
+                                <p>
+                                    Catatan yang rapi membantu proses penyusunan
+                                    rekap kegiatan pembelajaran.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ALUR PENGGUNAAN -->
+        <section class="section">
+            <div class="container">
+                <span class="section-label">ALUR PENGGUNAAN</span>
+
+                <h2 class="section-heading">
+                    Pengelolaan jurnal dalam tiga langkah
+                </h2>
+
+                <p class="section-description">
+                    Alur umum penggunaan sistem untuk mendukung pencatatan
+                    kegiatan mengajar guru.
+                </p>
+
+                <div class="steps-grid">
+
+                    <article class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Masuk ke Sistem</h3>
+                        <p>
+                            Pengguna masuk menggunakan akun yang telah
+                            terdaftar sesuai dengan hak aksesnya.
+                        </p>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Isi Jurnal Mengajar</h3>
+                        <p>
+                            Guru mencatat tanggal, kelas, mata pelajaran,
+                            materi, dan kegiatan pembelajaran.
+                        </p>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Tinjau Catatan</h3>
+                        <p>
+                            Catatan yang tersimpan dapat ditinjau kembali
+                            untuk membantu dokumentasi dan pelaporan.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- AJAKAN LOGIN -->
+        <section class="container">
+            <div class="cta">
+                <div>
+                    <h2>Mulai dokumentasikan kegiatan mengajar</h2>
+                    <p>
+                        Gunakan JurnalGuru untuk mendukung pencatatan
+                        pembelajaran yang lebih teratur.
+                    </p>
+                </div>
+
+                <a href="{% url 'login' %}">
+                    Login ke Sistem →
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div>
+                <a href="<?= base_url('/') ?>" class="logo">
+                    Jurnal<span>ku</span>
+                </a>
+                <p>Sistem Jurnal Mengajar Guru.</p>
+            </div>
+
+            <p>
+                © <?= date('Y') ?> Jurnalku. 
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

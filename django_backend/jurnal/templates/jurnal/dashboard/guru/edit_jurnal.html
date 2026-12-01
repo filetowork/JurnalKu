@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Jurnal Mengajar | Jurnalku</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #1e293b;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.main {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px;
+}
+
+.topbar {
+    max-width: 1100px;
+    margin: 0 auto 28px;
+}
+
+.breadcrumb {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 13px;
+}
+
+.breadcrumb a {
+    color: #2563eb;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    font-weight: 800;
+    color: #172554;
+}
+
+.topbar p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #edf0f5;
+    border-radius: 13px;
+    padding: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.panel-header {
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.panel-header h3 {
+    font-size: 17px;
+    color: #172554;
+    margin-bottom: 7px;
+}
+
+.panel-header p {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 9px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    outline: none;
+    font-size: 12px;
+    color: #334155;
+    background: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.guru-info {
+    background: #eff6ff;
+    padding: 13px 15px;
+    border-radius: 8px;
+    color: #1d4ed8;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 20px;
+    border-top: 1px solid #edf0f5;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-cancel {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.btn-cancel:hover {
+    background: #e2e8f0;
+}
+
+.btn-submit {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-submit:hover {
+    background: #1d4ed8;
+}
+
+.alert {
+    padding: 13px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.alert-error {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.alert-success {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+@media(max-width: 700px) {
+    .main {
+        padding: 20px 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .form-footer {
+        flex-direction: column-reverse;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="main">
+
+    <header class="topbar">
+        <div class="breadcrumb">
+            <a href="{% url 'dashboard_guru' %}">Dashboard</a>
+            /
+            <a href="{% url 'riwayat_jurnal' %}">Riwayat Jurnal</a>
+            / Edit Jurnal
+        </div>
+
+        <h1>Edit Jurnal Mengajar</h1>
+        <p>Perbarui catatan kegiatan pembelajaran yang telah dibuat.</p>
+    </header>
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <h3>Form Edit Jurnal</h3>
+            <p>Ubah informasi jurnal mengajar di bawah ini.</p>
+        </div>
+
+        <div class="guru-info">
+            Guru yang mengisi:
+            <strong>{{ nama|default:"Guru" }}</strong>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if errors %}
+            <div class="alert alert-error">
+                {% for error in errors %}
+                    <div>{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form action="{% url 'edit_jurnal' jurnal.id %}" method="POST">
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <!-- Tanggal -->
+                <div class="form-group">
+                    <label for="tanggal">Tanggal Jurnal</label>
+                    <input
+                        type="date"
+                        id="tanggal"
+                        name="tanggal"
+                        value="{{ form_data.tanggal }}"
+                        required
+                    >
+                </div>
+
+                <!-- Guru -->
+                <!-- Nama Guru -->
+<div class="form-group">
+    <label for="nama_guru">Nama Guru</label>
+    <input
+        type="text"
+        id="nama_guru"
+        name="nama_guru"
+        value="{{ nama|default:'Guru' }}"
+        readonly
+        style="
+            background: #f1f5f9;
+            color: #64748b;
+            cursor: not-allowed;
+        "
+    >
+</div>
+
+                <!-- Mata Pelajaran -->
+                <div class="form-group">
+                    <label for="mapel_id">Mata Pelajaran</label>
+                    <select name="mapel_id" id="mapel_id" required>
+                        <option value="">-- Pilih Mata Pelajaran --</option>
+
+                        {% for item in mapel %}
+                            <option
+                                value="{{ item.id }}"
+                                {% if form_data.mapel_id == item.id|stringformat:"s" %}selected{% endif %}
+                            >
+                                {{ item.nama_mapel }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Kelas -->
+                <div class="form-group">
+                    <label for="kelas_id">Kelas</label>
+                    <select name="kelas_id" id="kelas_id" required>
+                        <option value="">-- Pilih Kelas --</option>
+
+                        {% for item in kelas %}
+                            <option
+                                value="{{ item.id }}"
+                                {% if form_data.kelas_id == item.id|stringformat:"s" %}selected{% endif %}
+                            >
+                                {{ item.nama_kelas }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Topik -->
+                <div class="form-group full">
+                    <label for="topik">Topik Pembelajaran</label>
+                    <input
+                        type="text"
+                        id="topik"
+                        name="topik"
+                        value="{{ form_data.topik }}"
+                        placeholder="Masukkan topik pembelajaran"
+                        required
+                    >
+                </div>
+
+                <!-- Kegiatan -->
+                <div class="form-group full">
+                    <label for="kegiatan">Kegiatan Mengajar</label>
+                    <textarea
+                        id="kegiatan"
+                        name="kegiatan"
+                        placeholder="Tuliskan kegiatan pembelajaran..."
+                        required
+                    >{{ form_data.kegiatan }}</textarea>
+                </div>
+
+                <!-- Jumlah Hadir -->
+                <div class="form-group">
+                    <label for="jumlah_hadir">Jumlah Siswa Hadir</label>
+                    <input
+                        type="number"
+                        id="jumlah_hadir"
+                        name="jumlah_hadir"
+                        min="0"
+                        value="{{ form_data.jumlah_hadir }}"
+                        placeholder="Masukkan jumlah siswa hadir"
+                        required
+                    >
+                </div>
+
+                <!-- Catatan -->
+                <div class="form-group">
+                    <label for="catatan">Catatan Tambahan</label>
+                    <textarea
+                        id="catatan"
+                        name="catatan"
+                        placeholder="Masukkan catatan tambahan..."
+                    >{{ form_data.catatan }}</textarea>
+                </div>
+
+            </div>
+
+            <div class="form-footer">
+                <a href="{% url 'riwayat_jurnal' %}" class="btn btn-cancel">
+                    Batal
+                </a>
+
+                <button type="submit" class="btn btn-submit">
+                    Simpan Perubahan
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>

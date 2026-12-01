@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Laporan Siswa | Jurnalku</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2563eb;
+        }
+
+        .readonly-field {
+            background: #f1f5f9;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-save {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-back {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .btn-back:hover {
+            background: #cbd5e1;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .status-info {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 7px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 15px auto;
+                padding: 15px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .actions {
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+                text-align: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h2>Edit Laporan Siswa</h2>
+        <p class="subtitle">
+            Perbarui laporan perkembangan siswa.
+        </p>
+
+        {% if errors %}
+            <div class="alert-error">
+                {% for error in errors %}
+                    <div>{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert-error">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form action="{% url 'edit_laporan_siswa' laporan.id %}" method="POST">
+            {% csrf_token %}
+
+            <!-- NAMA SISWA: TIDAK BISA DIUBAH -->
+            <div class="form-group">
+                <label>Nama Siswa</label>
+
+                <input
+                    type="text"
+                    value="{{ laporan.siswa.nama|default:'Nama tidak tersedia' }}"
+                    class="readonly-field"
+                    readonly
+                >
+            </div>
+
+            <!-- PERIODE -->
+            <div class="form-group">
+                <label>Periode</label>
+
+                <input
+                    type="text"
+                    name="periode"
+                    placeholder="Contoh: Januari - Maret 2026"
+                    value="{{ form_data.periode|default:laporan.periode }}"
+                    required
+                >
+            </div>
+
+            <!-- RINGKASAN -->
+            <div class="form-group">
+                <label>Ringkasan Perkembangan</label>
+
+                <textarea
+                    name="ringkasan"
+                    placeholder="Tuliskan ringkasan perkembangan siswa..."
+                    required>{{ form_data.ringkasan|default:laporan.ringkasan }}</textarea>
+            </div>
+
+            <!-- STATUS -->
+            <div class="form-group">
+                <label>Status</label>
+
+                <select name="status" required>
+                    <option value="">-- Pilih Status --</option>
+
+                    <option value="Online"
+                        {% if form_data.status|default:laporan.status == 'Online' %}selected{% endif %}>
+                        Online
+                    </option>
+
+                    <option value="Offline"
+                        {% if form_data.status|default:laporan.status == 'Offline' %}selected{% endif %}>
+                        Offline
+                    </option>
+                </select>
+
+                <p class="status-info">
+                    Pilih status Online atau Offline untuk laporan siswa.
+                </p>
+            </div>
+
+            <!-- TOMBOL -->
+            <div class="actions">
+                <a href="{% url 'laporan_siswa_guru' %}" class="btn btn-back">
+                    Kembali
+                </a>
+
+                <button type="submit" class="btn btn-save">
+                    Simpan Perubahan
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

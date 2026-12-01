@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Laporan Siswa | Jurnalku</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header h2 {
+            font-size: 24px;
+            margin-bottom: 7px;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .btn-back {
+            background: #64748b;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .btn-back:hover {
+            background: #475569;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.05);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+            color: #334155;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #2563eb;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .readonly {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .btn-save, .btn-cancel {
+            padding: 12px 20px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            transition: .2s;
+        }
+
+        .btn-save {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-cancel {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .btn-cancel:hover {
+            background: #cbd5e1;
+        }
+
+        .alert {
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        @media(max-width:600px) {
+            .container {
+                margin: 15px auto;
+                padding: 15px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+            }
+
+            .btn-save, .btn-cancel {
+                text-align: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h2>Buat Laporan Perkembangan Siswa</h2>
+            <p>Halo, {{ nama|default:"Guru" }}. Silakan isi laporan perkembangan siswa.</p>
+        </div>
+
+        <a href="{% url 'laporan_siswa_guru' %}" class="btn-back">
+            &larr; Kembali
+        </a>
+    </div>
+
+    <div class="card">
+
+        <h3>Formulir Laporan Siswa</h3>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-error{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if errors %}
+            <div class="alert alert-error">
+                {% for error in errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'tambah_laporan_siswa' %}">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Nama Guru</label>
+                <input
+                    type="text"
+                    value="{{ nama|default:'Guru' }}"
+                    class="readonly"
+                    readonly
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Nama Siswa</label>
+
+                <select name="siswa_id" required>
+                    <option value="">-- Pilih Siswa --</option>
+
+                    {% for item in siswa %}
+                        <option
+                            value="{{ item.id }}"
+                            {% if form_data.siswa_id == item.id|stringformat:"s" %}selected{% endif %}
+                        >
+                            {{ item.nama }}
+                        </option>
+                    {% empty %}
+                        <option value="" disabled>Belum ada data siswa</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Periode Laporan</label>
+                <input
+                    type="text"
+                    name="periode"
+                    placeholder="Contoh: Januari - Maret 2026"
+                    value="{{ form_data.periode|default:'' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Ringkasan Perkembangan Siswa</label>
+                <textarea
+                    name="ringkasan"
+                    placeholder="Tuliskan perkembangan akademik, keaktifan, kedisiplinan, dan hal lainnya..."
+                    required
+                >{{ form_data.ringkasan|default:'' }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Status Laporan</label>
+
+                <select name="status" required>
+                    <option value="">-- Pilih Status --</option>
+                    <option value="Online"
+                        {% if form_data.status == 'Online' %}selected{% endif %}>
+                        Online
+                    </option>
+                    <option value="Offline"
+                        {% if form_data.status == 'Offline' %}selected{% endif %}>
+                        Offline
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <a href="{% url 'laporan_siswa_guru' %}" class="btn-cancel">
+                    Batal
+                </a>
+
+                <button type="submit" class="btn-save">
+                    Simpan Laporan
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

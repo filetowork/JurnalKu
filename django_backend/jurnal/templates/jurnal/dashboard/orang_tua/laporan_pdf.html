@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Laporan Perkembangan Siswa - Jurnalku</title>
+
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+
+        body {
+            font-family: "DejaVu Sans", sans-serif;
+            color: #334155;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 18px;
+            border-bottom: 3px solid #2563eb;
+        }
+
+        .header h2 {
+            color: #1e3a8a;
+            font-size: 20px;
+            margin: 0 0 5px;
+        }
+
+        .header p {
+            color: #2563eb;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        .deskripsi {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            vertical-align: top;
+        }
+
+        .label {
+            width: 30%;
+            font-weight: bold;
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        .ringkasan {
+            margin-top: 28px;
+        }
+
+        .ringkasan h3 {
+            color: #1e3a8a;
+            font-size: 15px;
+            border-bottom: 2px solid #dbeafe;
+            padding-bottom: 8px;
+        }
+
+        .isi-ringkasan {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 15px;
+            min-height: 100px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #64748b;
+            font-size: 10px;
+            border-top: 1px solid #cbd5e1;
+            padding-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>LAPORAN PERKEMBANGAN SISWA</h2>
+        <p>JURNALKU</p>
+    </div>
+
+    <p class="deskripsi">
+        Informasi perkembangan belajar siswa
+    </p>
+
+    <table>
+        <tr>
+            <td class="label">Nama Siswa</td>
+            <td>{{ laporan.nama_siswa|default:"-" }}</td>
+        </tr>
+
+        <tr>
+            <td class="label">Nama Orang Tua</td>
+            <td>{{ laporan.nama_ortu|default:"-" }}</td>
+        </tr>
+
+        <tr>
+            <td class="label">Periode</td>
+            <td>{{ laporan.periode|default:"-" }}</td>
+        </tr>
+
+        <tr>
+            <td class="label">Tanggal Diterima</td>
+            <td>{{ laporan.tanggal_kirim|date:"d F Y"|default:"-" }}</td>
+        </tr>
+
+        <tr>
+            <td class="label">Status</td>
+            <td>{{ laporan.status|default:"-" }}</td>
+        </tr>
+    </table>
+
+    <div class="ringkasan">
+        <h3>Ringkasan Perkembangan</h3>
+
+        <div class="isi-ringkasan">{{ laporan.ringkasan|default:"Belum ada ringkasan perkembangan." }}</div>
+    </div>
+
+    <div class="footer">
+        Laporan ini diterbitkan melalui sistem Jurnalku.
+    </div>
+
+</body>
+</html>

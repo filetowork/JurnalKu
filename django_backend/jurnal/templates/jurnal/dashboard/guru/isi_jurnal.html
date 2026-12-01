@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isi Jurnal Mengajar | Jurnalku</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1e293b;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 255px;
+            height: 100vh;
+            background: #fff;
+            border-right: 1px solid #e8edf5;
+            padding: 25px 18px;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 0 10px;
+            margin-bottom: 42px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: #2563eb;
+            color: white;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+            font-weight: 800;
+            color: #172554;
+        }
+
+        .brand span {
+            color: #2563eb;
+        }
+
+        .menu-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            letter-spacing: 1px;
+            padding: 0 12px;
+            margin-bottom: 13px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            border-radius: 9px;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .menu-icon {
+            width: 21px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .admin-mini {
+            border-top: 1px solid #edf0f5;
+            padding: 18px 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .avatar {
+            width: 39px;
+            height: 39px;
+            min-width: 39px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .admin-mini h4 {
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .admin-mini p {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .logout {
+            display: block;
+            margin-top: 15px;
+            padding: 11px 13px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ef4444;
+            background: #fef2f2;
+            transition: .2s;
+        }
+
+        .logout:hover {
+            background: #fee2e2;
+        }
+
+        .main {
+            margin-left: 255px;
+            padding: 30px 35px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            margin-bottom: 28px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+            font-weight: 800;
+            color: #172554;
+        }
+
+        .topbar p {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 13px;
+        }
+
+        .breadcrumb a {
+            color: #2563eb;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #edf0f5;
+            border-radius: 13px;
+            padding: 25px;
+            max-width: 900px;
+        }
+
+        .panel-header {
+            margin-bottom: 25px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .panel-header h3 {
+            font-size: 17px;
+            color: #172554;
+            margin-bottom: 7px;
+        }
+
+        .panel-header p {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 9px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+            font-size: 12px;
+            color: #334155;
+            background: white;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px #dbeafe;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .guru-info {
+            background: #eff6ff;
+            padding: 13px 15px;
+            border-radius: 8px;
+            color: #1d4ed8;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 10px;
+            padding-top: 20px;
+            border-top: 1px solid #edf0f5;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-cancel {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .btn-submit {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background: #1d4ed8;
+        }
+
+        .alert {
+            padding: 13px 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .alert-success {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 9px;
+            }
+
+            .brand {
+                justify-content: center;
+                padding: 0;
+            }
+
+            .brand h2,
+            .menu-label,
+            .menu a span:not(.menu-icon),
+            .admin-mini > div:last-child,
+            .logout {
+                display: none;
+            }
+
+            .menu a {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .admin-mini {
+                justify-content: center;
+                padding: 15px 0 0;
+            }
+
+            .main {
+                margin-left: 70px;
+                padding: 23px 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">J</div>
+        <h2>Jurnal<span>ku</span></h2>
+    </div>
+
+    <p class="menu-label">MENU GURU</p>
+
+     <nav class="menu">
+
+        <a href="{% url 'dashboard_guru' %}" >
+            <span class="menu-icon">⌂</span>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{% url 'tambah_jurnal' %}" class="active">
+            <span class="menu-icon">✎</span>
+            <span>Isi Jurnal Mengajar</span>
+        </a>
+
+        <a href="{% url 'smart_journal' %}">
+            <span class="menu-icon">⚙</span>
+            <span>Smart Journal Activity</span>
+        </a>
+
+        <a href="{% url 'riwayat_jurnal' %}">
+            <span class="menu-icon">▤</span>
+            <span>Riwayat Jurnal</span>
+        </a>
+
+        <a href="{% url 'data_siswa_guru' %}">
+            <span class="menu-icon">♧</span>
+            <span>Data Siswa</span>
+        </a>
+
+        <a href="{% url 'laporan_siswa_guru' %}">
+            <span class="menu-icon">▧</span>
+            <span>Laporan Siswa</span>
+        </a>
+
+        <a href="{% url 'halaman_kirim_orangtua' %}">
+            <span class="menu-icon">➤</span>
+            <span>Kirim ke Orang Tua</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <div class="admin-mini">
+            <div class="avatar">
+                {{ nama|default:"G"|first|upper }}
+            </div>
+
+            <div>
+                <h4>{{ nama|default:"Guru" }}</h4>
+                <p>Guru</p>
+            </div>
+        </div>
+
+        <a href="{% url 'logout' %}" class="logout">
+            ↪ &nbsp; Keluar dari akun
+        </a>
+
+    </div>
+
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+
+        <div class="breadcrumb">
+            <a href="{% url 'dashboard_guru' %}">Dashboard</a>
+            / Isi Jurnal Mengajar
+        </div>
+
+        <h1>Isi Jurnal Mengajar</h1>
+        <p>Catat aktivitas pembelajaran yang telah dilaksanakan.</p>
+
+    </header>
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <h3>Form Jurnal Mengajar</h3>
+            <p>Lengkapi informasi kegiatan pembelajaran di bawah ini.</p>
+        </div>
+
+        <div class="guru-info">
+            Guru yang mengisi:
+            <strong>{{ nama|default:"Guru" }}</strong>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if errors %}
+            <div class="alert alert-error">
+                {% for error in errors %}
+                    <div>{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form action="{% url 'tambah_jurnal' %}" method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Tanggal Mengajar</label>
+                    <input
+                        type="date"
+                        name="tanggal"
+                        value="{{ tanggal|default:'' }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Guru</label>
+                    <input
+                        type="text"
+                        value="{{ nama|default:'Guru' }}"
+                        readonly
+                        style="background: #f1f5f9; color: #64748b; cursor: not-allowed;"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Mata Pelajaran</label>
+
+                    <select name="mapel_id" required>
+                        <option value="">-- Pilih Mata Pelajaran --</option>
+
+                        {% for mapel_item in mapel %}
+                            <option value="{{ mapel_item.id }}"
+                                {% if selected_mapel == mapel_item.id|stringformat:"s" %}selected{% endif %}>
+                                {{ mapel_item.nama_mapel }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Kelas</label>
+
+                    <select name="kelas_id" required>
+                        <option value="">-- Pilih Kelas --</option>
+
+                        {% for k in kelas %}
+                            <option value="{{ k.id }}"
+                                {% if selected_kelas == k.id|stringformat:"s" %}selected{% endif %}>
+                                {{ k.nama_kelas }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label>Topik Pembelajaran</label>
+
+                    <input
+                        type="text"
+                        name="topik"
+                        value="{{ topik|default:'' }}"
+                        placeholder="Masukkan topik pembelajaran"
+                        required
+                    >
+                </div>
+
+                <div class="form-group full">
+                    <label>Kegiatan Mengajar</label>
+
+                   <textarea
+    name="kegiatan"
+    placeholder="Jelaskan kegiatan pembelajaran yang dilakukan..."
+    required
+>{{ kegiatan|default:'' }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Jumlah Siswa Hadir</label>
+
+                    <input
+                        type="number"
+                        name="jumlah_hadir"
+                        min="0"
+                        value="{{ jumlah_hadir|default:'' }}"
+                        placeholder="Contoh: 30"
+                        required
+                    >
+                </div>
+
+                <div class="form-group full">
+                    <label>Catatan</label>
+
+                    <textarea
+                        name="catatan"
+                        placeholder="Catatan tambahan (opsional)"
+                    >{{ catatan|default:'' }}</textarea>
+                </div>
+
+            </div>
+
+            <div class="form-footer">
+
+                <a href="{% url 'dashboard_guru' %}" class="btn btn-cancel">
+                    Batal
+                </a>
+
+                <button type="submit" class="btn btn-submit">
+                    Simpan Jurnal
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>

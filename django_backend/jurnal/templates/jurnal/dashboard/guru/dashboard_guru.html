@@ -1,0 +1,877 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Guru | Jurnalku</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* =====================================
+           SIDEBAR
+        ===================================== */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 255px;
+            height: 100vh;
+            background: #ffffff;
+            border-right: 1px solid #e8edf5;
+            padding: 25px 18px;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 0 10px;
+            margin-bottom: 42px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: #2563eb;
+            color: white;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+            font-weight: 800;
+            color: #172554;
+        }
+
+        .brand span {
+            color: #2563eb;
+        }
+
+        .menu-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            letter-spacing: 1px;
+            padding: 0 12px;
+            margin-bottom: 13px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            border-radius: 9px;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .menu-icon {
+            width: 21px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .admin-mini {
+            border-top: 1px solid #edf0f5;
+            padding: 18px 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .avatar {
+            width: 39px;
+            height: 39px;
+            min-width: 39px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .admin-mini h4 {
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .admin-mini p {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+       .sidebar-bottom a.logout,
+.sidebar-bottom a.logout:link,
+.sidebar-bottom a.logout:visited {
+    display: block;
+    margin-top: 15px;
+    padding: 17px 16px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ef4444 !important;
+    -webkit-text-fill-color: #ef4444;
+    background: #fef2f2;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.sidebar-bottom a.logout:hover,
+.sidebar-bottom a.logout:focus {
+    color: #dc2626 !important;
+    -webkit-text-fill-color: #dc2626;
+    background: #fee2e2;
+}
+
+        /* =====================================
+           MAIN CONTENT
+        ===================================== */
+
+        .main {
+            margin-left: 255px;
+            padding: 32px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+            font-weight: 800;
+            color: #172554;
+        }
+
+        .topbar p {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .welcome {
+            background: #ffffff;
+            border: 1px solid #e8edf5;
+            border-radius: 14px;
+            padding: 22px 25px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 19px;
+            color: #172554;
+            margin-bottom: 7px;
+        }
+
+        .welcome p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* =====================================
+           STATISTIK
+        ===================================== */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid #e8edf5;
+            border-radius: 13px;
+            padding: 21px;
+        }
+
+        .stat-card .stat-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            margin-bottom: 15px;
+            background: #eff6ff;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+            font-weight: 800;
+            color: #172554;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: #94a3b8;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* =====================================
+           QUICK ACTION
+        ===================================== */
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .action-card {
+            background: #ffffff;
+            border: 1px solid #e8edf5;
+            border-radius: 13px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: .2s;
+        }
+
+        .action-card:hover {
+            border-color: #93c5fd;
+            transform: translateY(-2px);
+        }
+
+        .action-icon {
+            width: 45px;
+            height: 45px;
+            min-width: 45px;
+            background: #eff6ff;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .action-card h3 {
+            font-size: 13px;
+            color: #172554;
+            margin-bottom: 5px;
+        }
+
+        .action-card p {
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        /* =====================================
+           SECTION DAN TABEL
+        ===================================== */
+
+        .section {
+            background: #ffffff;
+            border: 1px solid #e8edf5;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 20px 22px;
+            border-bottom: 1px solid #edf0f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #172554;
+        }
+
+        .section-header p {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: left;
+            padding: 14px 20px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 12px;
+            color: #475569;
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #fafcff;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px 15px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge-selesai {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .badge-berlangsung {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .badge-aktivitas {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .btn-delete {
+            border: none;
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 8px 11px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-delete:hover {
+            background: #fee2e2;
+        }
+
+        .message {
+            padding: 12px 15px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            font-size: 12px;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media(max-width: 1000px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 9px;
+            }
+
+            .brand {
+                justify-content: center;
+                padding: 0;
+            }
+
+            .brand h2,
+            .menu-label,
+            .menu a span:not(.menu-icon),
+            .admin-mini > div:last-child,
+            .logout {
+                display: none;
+            }
+
+            .menu a {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .admin-mini {
+                justify-content: center;
+                padding: 15px 0 0;
+            }
+
+            .main {
+                margin-left: 70px;
+                padding: 23px 15px;
+            }
+
+            .topbar h1 {
+                font-size: 21px;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .welcome {
+                padding: 18px;
+            }
+
+            .section-header {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">J</div>
+            <h2>Jurnal<span>ku</span></h2>
+        </div>
+
+        <p class="menu-label">MENU GURU</p>
+
+        <nav class="menu">
+
+            <nav class="menu">
+
+        <a href="{% url 'dashboard_guru' %}" class="active">
+            <span class="menu-icon">⌂</span>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{% url 'tambah_jurnal' %}" >
+            <span class="menu-icon">✎</span>
+            <span>Isi Jurnal Mengajar</span>
+        </a>
+
+        <a href="{% url 'smart_journal' %}">
+            <span class="menu-icon">⚙</span>
+            <span>Smart Journal Activity</span>
+        </a>
+
+        <a href="{% url 'riwayat_jurnal' %}">
+            <span class="menu-icon">▤</span>
+            <span>Riwayat Jurnal</span>
+        </a>
+
+        <a href="{% url 'data_siswa_guru' %}">
+            <span class="menu-icon">♧</span>
+            <span>Data Siswa</span>
+        </a>
+
+        <a href="{% url 'laporan_siswa_guru' %}">
+            <span class="menu-icon">▧</span>
+            <span>Laporan Siswa</span>
+        </a>
+
+        <a href="{% url 'halaman_kirim_orangtua' %}">
+            <span class="menu-icon">➤</span>
+            <span>Kirim ke Orang Tua</span>
+        </a>
+
+    </nav>
+
+        <div class="sidebar-bottom">
+
+        <div class="admin-mini">
+            <div class="avatar">
+                {{ nama|default:"G"|first|upper }}
+            </div>
+
+            <div>
+                <h4>{{ nama|default:"Guru" }}</h4>
+                <p>Guru</p>
+            </div>
+        </div>
+
+             <a href="{% url 'logout' %}" class="logout">
+    ↪ &nbsp; Keluar dari akun
+</a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Dashboard Guru</h1>
+                <p>Ringkasan aktivitas dan kegiatan mengajar Anda.</p>
+            </div>
+        </div>
+
+
+        <!-- PESAN NOTIFIKASI -->
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+
+        <!-- WELCOME -->
+
+        <section class="welcome">
+            <h2>Selamat Datang, {{ nama_guru|default:"Guru" }}!</h2>
+            <p>
+                Kelola jurnal mengajar, pantau aktivitas Smart Journal,
+                dan lihat riwayat sesi pembelajaran Anda melalui dashboard ini.
+            </p>
+        </section>
+
+
+        <!-- =====================================
+             STATISTIK
+        ====================================== -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <h3>{{ total_jurnal|default:0 }}</h3>
+                <p>Total Jurnal Mengajar</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">👨‍🎓</div>
+                <h3>{{ total_siswa|default:0 }}</h3>
+                <p>Total Siswa</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📄</div>
+                <h3>{{ total_laporan|default:0 }}</h3>
+                <p>Total Laporan Siswa</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📤</div>
+                <h3>{{ total_terkirim|default:0 }}</h3>
+                <p>Laporan Terkirim</p>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             QUICK ACTION
+        ====================================== -->
+
+        <section class="quick-actions">
+
+            <a href="{% url 'tambah_jurnal' %}" class="action-card">
+                <div class="action-icon">✎</div>
+                <div>
+                    <h3>Isi Jurnal Mengajar</h3>
+                    <p>Catat kegiatan pembelajaran hari ini.</p>
+                </div>
+            </a>
+
+            <a href="{% url 'smart_journal' %}" class="action-card">
+                <div class="action-icon">◉</div>
+                <div>
+                    <h3>Smart Journal Activity</h3>
+                    <p>Mulai dan catat aktivitas pembelajaran.</p>
+                </div>
+            </a>
+
+        </section>
+
+
+        <!-- =====================================
+             AKTIVITAS SMART JOURNAL HARI INI
+        ====================================== -->
+
+        <section class="section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Aktivitas Smart Journal Hari Ini</h2>
+                    <p>Daftar aktivitas pembelajaran yang tercatat hari ini.</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Aktivitas</th>
+                            <th>Kelas</th>
+                            <th>Mata Pelajaran</th>
+                            <th>Perangkat</th>
+                            <th>Waktu</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in aktivitasHariIni %}
+
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+
+                                <td>
+                                    <span class="badge badge-aktivitas">
+                                        {{ item.aktivitas|title }}
+                                    </span>
+                                </td>
+
+                                <td>{{ item.kelas|default:"-" }}</td>
+
+                                <td>{{ item.mapel|default:"-" }}</td>
+
+                                <td>{{ item.perangkat_id|default:"-" }}</td>
+
+                                <td>
+                                    {{ item.waktu|date:"H:i" }}
+                                </td>
+
+                                <td>
+                                    {% if item.id %}
+                                        <form method="POST"
+                                              action="{% url 'hapus_aktivitas_smart_journal' item.id %}"
+                                              onsubmit="return confirm('Yakin ingin menghapus aktivitas ini?');">
+
+                                            {% csrf_token %}
+
+                                            <button type="submit" class="btn-delete">
+                                                🗑 Hapus
+                                            </button>
+
+                                        </form>
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="7" class="empty">
+                                    Belum ada aktivitas Smart Journal hari ini.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             RIWAYAT SESI SMART JOURNAL
+        ====================================== -->
+
+        <section class="section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Riwayat Sesi Smart Journal</h2>
+                    <p>Daftar sesi pembelajaran yang pernah dilakukan.</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kelas</th>
+                            <th>Mata Pelajaran</th>
+                            <th>Mulai</th>
+                            <th>Selesai</th>
+                            <th>Durasi</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in hasilSesiSmartJournal %}
+
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+
+                                <td>{{ item.nama_kelas|default:"-" }}</td>
+
+                                <td>{{ item.nama_mapel|default:"-" }}</td>
+
+                                <td>
+                                    {{ item.sesi.mulai_pada|date:"d/m/Y H:i" }}
+                                </td>
+
+                                <td>
+                                    {% if item.sesi.selesai_pada %}
+                                        {{ item.sesi.selesai_pada|date:"d/m/Y H:i" }}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+
+                                <td>{{ item.durasi|default:"-" }}</td>
+
+                                <td>
+                                    {% if item.sesi.status == "selesai" %}
+                                        <span class="badge badge-selesai">
+                                            Selesai
+                                        </span>
+                                    {% else %}
+                                        <span class="badge badge-berlangsung">
+                                            Berlangsung
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <form method="POST"
+                                          action="{% url 'hapus_sesi_smart_journal' item.sesi.id %}"
+                                          onsubmit="return confirm('Yakin ingin menghapus sesi ini beserta seluruh aktivitasnya?');">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit" class="btn-delete">
+                                            🗑 Hapus
+                                        </button>
+
+                                    </form>
+                                </td>
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="8" class="empty">
+                                    Belum ada riwayat sesi Smart Journal.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

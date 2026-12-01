@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Siswa - Jurnalku</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        .main {
+            width: 100%;
+            max-width: 1400px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .admin-info {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 7px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-tambah,
+        .btn-kembali {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+            white-space: nowrap;
+        }
+
+        .btn-tambah {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .btn-tambah:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-kembali {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-kembali:hover {
+            background: #cbd5e1;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.04);
+        }
+
+        .card-header {
+            margin-bottom: 20px;
+        }
+
+        .card-header h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        thead {
+            background: #f8fafc;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 700;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        td {
+            padding: 16px 15px;
+            font-size: 13px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #475569;
+        }
+
+        tbody tr:hover {
+            background: #fafcff;
+        }
+
+        .nama-siswa {
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-buttons form {
+            margin: 0;
+        }
+
+        .btn-edit,
+        .btn-hapus {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-edit {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .btn-edit:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-hapus {
+            background: #dc2626;
+            color: #ffffff;
+        }
+
+        .btn-hapus:hover {
+            background: #b91c1c;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #94a3b8;
+        }
+
+        /* TOTAL SISWA DI BAWAH TABEL */
+        .table-footer {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .total-siswa {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .total-siswa strong {
+            color: #2563eb;
+            font-size: 15px;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .message.error {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        @media (max-width: 600px) {
+            .main {
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .top-actions {
+                width: 100%;
+            }
+
+            .btn-tambah,
+            .btn-kembali {
+                flex: 1;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="main">
+
+        <!-- BAGIAN ATAS -->
+        <div class="topbar">
+
+            <div>
+                <h1>Data Siswa</h1>
+
+                <div class="admin-info">
+                    Admin: {{ nama|default:"Admin" }}
+                </div>
+            </div>
+
+            <!-- TOMBOL KEMBALI DAN TAMBAH -->
+            <div class="top-actions">
+
+                <a href="{% url 'dashboard_admin' %}" class="btn-kembali">
+                    ← Kembali
+                </a>
+
+                <a href="{% url 'tambah_siswa' %}" class="btn-tambah">
+                    + Tambah Siswa
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- PESAN NOTIFIKASI -->
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {% if message.tags == 'error' %}error{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- CARD DATA SISWA -->
+        <section class="card">
+
+            <div class="card-header">
+                <h2>Daftar Siswa</h2>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Siswa</th>
+                            <th>NIS</th>
+                            <th>Kelas</th>
+                            <th>Orang Tua</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for row in siswa %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+
+                                <td class="nama-siswa">
+                                    {{ row.nama }}
+                                </td>
+
+                                <td>{{ row.nis }}</td>
+
+                                <td>
+                                    {{ row.kelas.nama_kelas|default:"-" }}
+                                </td>
+
+                                <td>
+                                    {{ row.nama_ortu|default:"-" }}
+                                </td>
+
+                                <td>
+                                    <div class="action-buttons">
+
+                                        <a href="{% url 'edit_siswa' row.id %}"
+                                           class="btn-edit">
+                                            Edit
+                                        </a>
+
+                                        <form
+                                            action="{% url 'hapus_siswa' row.id %}"
+                                            method="POST"
+                                            onsubmit="return confirm('Yakin ingin menghapus data siswa {{ row.nama|escapejs }}?');">
+
+                                            {% csrf_token %}
+
+                                            <button type="submit" class="btn-hapus">
+                                                Hapus
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                </td>
+                            </tr>
+
+                        {% empty %}
+                            <tr>
+                                <td colspan="6" class="empty">
+                                    Belum ada data siswa.
+                                </td>
+                            </tr>
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+            <!-- TOTAL SISWA DI BAWAH KIRI -->
+            <div class="table-footer">
+                <div class="total-siswa">
+                    Total Siswa:
+                    <strong>{{ totalSiswa|default:0 }}</strong>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
